@@ -8,7 +8,7 @@ COPY apps/web ./
 ENV NEXT_OUTPUT=export NEXT_PUBLIC_API_URL=""
 RUN npm run build
 
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core ca-certificates \
     && rm -rf /var/lib/apt/lists/*
